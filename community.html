@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF8F4">
+<title>Community — BeAu.ai</title>
+<link rel="icon" type="image/png" href="https://beau-web.vercel.app/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Malayalam:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FBF8F4; --cream-deep: #F4EEE6; --peach: #F3E3D0; --mist: #E6EBEA;
+    --sage: #8AAFA0; --sage-soft: #DCE7E2; --forest: #34504E; --forest-deep: #263C3B;
+    --ink: #1C2B2E; --ink-mid: #4A5557; --ink-light: #7A8486;
+    --line: rgba(52,80,78,0.14); --white: #fff; --danger: #9B3D2E; --danger-soft: #F7E4DF;
+    --serif: 'Fraunces', 'Noto Sans Malayalam', Georgia, serif;
+    --body: 'Lora', 'Noto Sans Malayalam', Georgia, serif;
+  }
+  body { font-family: var(--body); background: var(--cream); color: var(--ink); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: var(--forest); }
+  nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+        padding: 0 5vw; height: 68px; background: rgba(251,248,244,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .wordmark { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+  .nav-right { display: flex; align-items: center; gap: 1.2rem; font-size: .92rem; }
+  .nav-right a { text-decoration: none; color: var(--ink-mid); }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 5vw 90px; }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: .6rem; }
+  h1 em { font-style: italic; font-weight: 400; color: var(--forest); }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; margin-bottom: .6rem; }
+  .lead { color: var(--ink-mid); margin-bottom: 1.6rem; max-width: 40rem; }
+  .notice { background: var(--sage-soft); border-radius: 18px; padding: 14px 20px; font-size: .92rem; color: var(--ink-mid); margin-bottom: 1.6rem; }
+  .notice strong { color: var(--ink); }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px; margin-bottom: 16px; }
+  .card.clickable { cursor: pointer; transition: transform .2s, box-shadow .2s; }
+  .card.clickable:hover, .card.clickable:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(38,60,59,.08); outline: none; }
+  label { display: block; font-weight: 500; margin: 14px 0 6px; font-size: .95rem; }
+  input[type=text], input[type=email], select, textarea {
+    width: 100%; font-family: var(--body); font-size: 1rem; padding: 13px 18px; border-radius: 16px;
+    border: 1.5px solid var(--line); background: var(--white); color: var(--ink); outline: none; transition: border-color .2s; }
+  textarea { min-height: 150px; resize: vertical; border-radius: 18px; }
+  input:focus, select:focus, textarea:focus { border-color: var(--forest); }
+  .check { display: flex; gap: 12px; align-items: flex-start; margin: 16px 0; font-size: .92rem; color: var(--ink-mid); }
+  .check input { margin-top: 6px; accent-color: var(--forest); }
+  button, .btn { font-family: var(--body); font-weight: 600; font-size: .98rem; padding: 12px 28px; border-radius: 100px; border: 1.5px solid var(--forest);
+                 background: var(--forest); color: var(--white); cursor: pointer; transition: background .2s; text-decoration: none; display: inline-block; }
+  button:hover { background: var(--forest-deep); }
+  button:disabled { opacity: .6; cursor: default; }
+  button.ghost { background: transparent; color: var(--forest); border-color: var(--line); }
+  button.ghost:hover { border-color: var(--forest); background: transparent; }
+  button.small { padding: 7px 18px; font-size: .85rem; }
+  button.danger { background: transparent; color: var(--danger); border-color: rgba(155,61,46,.35); }
+  button.danger:hover { background: var(--danger-soft); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .spread { justify-content: space-between; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .tab { padding: 9px 22px; border-radius: 100px; background: transparent; color: var(--ink-mid); border: 1.5px solid var(--line); font-weight: 500; }
+  .tab:hover { background: var(--white); }
+  .tab.active { background: var(--forest); color: var(--white); border-color: var(--forest); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chip { padding: 6px 16px; font-size: .85rem; font-weight: 500; background: var(--white); color: var(--ink-mid); border: 1px solid var(--line); }
+  .chip:hover { background: var(--cream-deep); }
+  .chip.active { background: var(--sage-soft); color: var(--forest); border-color: var(--sage); }
+  .meta { font-size: .85rem; color: var(--ink-light); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  .tag { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--forest); background: var(--sage-soft); padding: 3px 12px; border-radius: 100px; }
+  .tag.pending { background: var(--peach); color: #7a5420; }
+  .tag.hidden { background: var(--danger-soft); color: var(--danger); }
+  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; line-height: 1.3; margin: 8px 0 6px; }
+  .snippet { color: var(--ink-mid); font-size: .96rem; }
+  .content { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .reply { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+  .msg { margin-top: 14px; padding: 12px 18px; border-radius: 16px; font-size: .92rem; }
+  .msg.ok { background: var(--sage-soft); color: var(--forest-deep); }
+  .msg.err { background: var(--danger-soft); color: var(--danger); }
+  .empty { text-align: center; color: var(--ink-light); padding: 40px 10px; }
+  details.report { display: inline-block; margin-left: 4px; }
+  details.report summary { cursor: pointer; font-size: .85rem; color: var(--ink-light); list-style: none; }
+  details.report summary:hover { color: var(--danger); }
+  details.report[open] { display: block; margin: 10px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 28px 5vw; text-align: center; font-size: .88rem; color: var(--ink-light); }
+  .spinner { color: var(--ink-light); padding: 30px 0; text-align: center; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="wordmark">BeAu.ai</a>
+  <div class="nav-right">
+    <a href="index.html">Home</a>
+    <a href="community-rules.html">Rules &amp; privacy</a>
+    <span id="nav-user"></span>
+  </div>
+</nav>
+
+<main>
+  <h1>BeAu.ai <em>Community</em></h1>
+  <p class="lead">A calm place for parents and caregivers to ask questions about autism and therapy, and learn from each other's experience.</p>
+  <div class="notice">
+    <strong>Peer support, not medical advice.</strong> Members share their own experience. Please talk to your doctor or therapist before changing any care.
+    Please don't share children's names, photos, school or address. In an emergency, call <strong>112</strong>.
+  </div>
+  <div id="app"><p class="spinner">Loading…</p></div>
+</main>
+
+<footer>
+  BeAu.ai Community · Recognised by Startup India and Kerala Startup Mission · <a href="community-rules.html">Community rules &amp; privacy notice</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="community-config.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const cfg = window.BEAU_COMMUNITY || {};
+  const configured = !!(cfg.supabaseUrl && cfg.supabaseAnonKey &&
+    !cfg.supabaseUrl.includes('YOUR_') && !cfg.supabaseAnonKey.includes('YOUR_') && window.supabase);
+
+  const CATEGORIES = {
+    'autism': 'Autism questions',
+    'therapy': 'Therapy questions',
+    'daily-life': 'Daily life & routines',
+    'other': 'Something else'
+  };
+
+  const app = document.getElementById('app');
+  const navUser = document.getElementById('nav-user');
+
+  // Build DOM safely: user content is only ever inserted as text, never as HTML.
+  function h(tag, props, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v === false || v == null) continue;
+      if (k === 'class') el.className = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const kid of kids.flat()) {
+      if (kid == null || kid === false) continue;
+      el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    }
+    return el;
+  }
+  const fmtDate = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  const nameOf = row => (row.profiles && row.profiles.display_name) || 'Member';
+  const say = (el, text, kind) => { el.className = 'msg ' + kind; el.textContent = text; };
+
+  let sb, session = null, profile = null, isMod = false;
+  let tab = 'list', category = 'all', openPostId = null;
+  let currentId = null, started = false;
+
+  // ── Boot ─────────────────────────────────────────────────────────────
+  async function init() {
+    if (!configured) {
+      app.replaceChildren(h('div', { class: 'card' },
+        h('h2', {}, 'Almost ready'),
+        h('p', { class: 'snippet' }, 'The community is not connected to its database yet. Add the project URL and public key in community-config.js.')));
+      return;
+    }
+    sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+    sb.auth.onAuthStateChange((_event, s) => { setSession(s); });
+    const { data } = await sb.auth.getSession();
+    setSession(data.session);
+  }
+
+  async function setSession(s) {
+    const id = s && s.user ? s.user.id : null;
+    if (started && id === currentId) return;
+    started = true; currentId = id; session = s; profile = null; isMod = false;
+    if (id) await loadUser(); else render();
+  }
+
+  async function loadUser() {
+    const uid = session.user.id;
+    const [p, m] = await Promise.all([
+      sb.from('profiles').select('display_name').eq('user_id', uid).maybeSingle(),
+      sb.from('moderators').select('user_id').eq('user_id', uid).maybeSingle()
+    ]);
+    profile = p.data; isMod = !!m.data;
+    render();
+  }
+
+  function render() {
+    navUser.replaceChildren();
+    if (session) {
+      navUser.append(h('button', { class: 'ghost small', onclick: async () => { await sb.auth.signOut(); } }, 'Sign out'));
+    }
+    if (!session) return app.replaceChildren(authView());
+    if (!profile) return app.replaceChildren(profileView());
+    app.replaceChildren(mainView());
+  }
+
+  // ── Sign in ──────────────────────────────────────────────────────────
+  function authView() {
+    const msg = h('div');
+    const email = h('input', { type: 'email', id: 'email', required: true, autocomplete: 'email', placeholder: 'you@example.com' });
+    const btn = h('button', { type: 'submit' }, 'Email me a sign-in link');
+    const form = h('form', {
+      onsubmit: async e => {
+        e.preventDefault(); btn.disabled = true;
+        const { error } = await sb.auth.signInWithOtp({
+          email: email.value.trim(),
+          options: { emailRedirectTo: location.origin + location.pathname }
+        });
+        btn.disabled = false;
+        if (error) say(msg, 'Sorry, we could not send the link. ' + error.message, 'err');
+        else say(msg, 'Check your email for a sign-in link. It may take a minute, and check spam too.', 'ok');
+      }
+    }, h('label', { for: 'email' }, 'Your email address'), email, h('div', { style: 'margin-top:18px' }, btn), msg);
+    return h('div', { class: 'card' },
+      h('h2', {}, 'Join or sign in'),
+      h('p', { class: 'snippet' }, 'The community is for parents and caregivers aged 18 and over. We use your email only to sign you in. No password needed.'),
+      form);
+  }
+
+  function profileView() {
+    const msg = h('div');
+    const name = h('input', { type: 'text', id: 'dn', required: true, minlength: 2, maxlength: 30, placeholder: 'e.g. Sunrise Mom' });
+    const consent = h('input', { type: 'checkbox', id: 'consent', required: true });
+    const btn = h('button', { type: 'submit' }, 'Join the community');
+    const form = h('form', {
+      onsubmit: async e => {
+        e.preventDefault(); btn.disabled = true;
+        const { error } = await sb.from('profiles').insert({ user_id: session.user.id, display_name: name.value.trim() });
+        btn.disabled = false;
+        if (error) return say(msg, 'Could not save your name. ' + error.message, 'err');
+        await loadUser();
+      }
+    },
+      h('label', { for: 'dn' }, 'Choose a display name'),
+      h('p', { class: 'meta' }, 'Use a nickname, not your real name or your child’s name. Other members will see it.'),
+      name,
+      h('div', { class: 'check' }, consent,
+        h('label', { for: 'consent', style: 'margin:0;font-weight:400' },
+          'I am a parent or caregiver aged 18 or over. I have read and agree to the ',
+          h('a', { href: 'community-rules.html', target: '_blank', rel: 'noopener' }, 'community rules and privacy notice'), '.')),
+      btn, msg);
+    return h('div', { class: 'card' }, h('h2', {}, 'One last step'), form);
+  }
+
+  // ── Main app ─────────────────────────────────────────────────────────
+  function mainView() {
+    const tabs = [['list', 'Discussions'], ['new', 'Ask a question']];
+    if (isMod) tabs.push(['mod', 'Moderation']);
+    const wrap = h('div');
+    wrap.append(
+      h('div', { class: 'meta', style: 'margin-bottom:14px' }, 'Signed in as ', h('strong', {}, profile.display_name), isMod ? ' · moderator' : ''),
+      h('div', { class: 'tabs' }, tabs.map(([k, label]) =>
+        h('button', { class: 'tab' + (tab === k ? ' active' : ''), onclick: () => { tab = k; openPostId = null; render(); } }, label)))
+    );
+    const body = h('div', {}, h('p', { class: 'spinner' }, 'Loading…'));
+    wrap.append(body);
+    const show = el => body.replaceChildren(el);
+    if (tab === 'new') show(newPostView());
+    else if (tab === 'mod' && isMod) modView(show);
+    else if (openPostId) postView(openPostId, show);
+    else listView(show);
+    return wrap;
+  }
+
+  async function listView(show) {
+    const chips = h('div', { class: 'chips' }, [['all', 'All'], ...Object.entries(CATEGORIES)].map(([k, label]) =>
+      h('button', { class: 'chip' + (category === k ? ' active' : ''), onclick: () => { category = k; render(); } }, label)));
+    let q = sb.from('posts').select('id,title,body,category,status,created_at,author_id,profiles(display_name)')
+      .order('created_at', { ascending: false }).limit(50);
+    if (category !== 'all') q = q.eq('category', category);
+    const { data, error } = await q;
+    const list = h('div');
+    if (error) list.append(h('div', { class: 'msg err' }, 'Could not load discussions. ' + error.message));
+    else if (!data.length) list.append(h('div', { class: 'empty' }, 'No discussions yet. Be the first to ask a question.'));
+    else data.forEach(p => list.append(postCard(p)));
+    show(h('div', {}, chips, list));
+  }
+
+  function postCard(p) {
+    const open = () => { openPostId = p.id; render(); };
+    return h('div', { class: 'card clickable', tabindex: 0, role: 'button', onclick: open,
+                      onkeydown: e => { if (e.key === 'Enter') open(); } },
+      h('div', { class: 'meta' },
+        h('span', { class: 'tag' }, CATEGORIES[p.category] || p.category),
+        p.status !== 'approved' ? h('span', { class: 'tag ' + p.status }, p.status === 'pending' ? 'Awaiting review' : 'Hidden') : null,
+        h('span', {}, nameOf(p)), h('span', {}, fmtDate(p.created_at))),
+      h('h3', {}, p.title),
+      h('p', { class: 'snippet' }, p.body.length > 160 ? p.body.slice(0, 160) + '…' : p.body));
+  }
+
+  async function postView(id, show) {
+    const [{ data: post, error }, { data: replies }] = await Promise.all([
+      sb.from('posts').select('id,title,body,category,status,created_at,author_id,profiles(display_name)').eq('id', id).maybeSingle(),
+      sb.from('replies').select('id,body,status,created_at,author_id,profiles(display_name)').eq('post_id', id).order('created_at')
+    ]);
+    const back = h('button', { class: 'ghost small', onclick: () => { openPostId = null; render(); } }, '← All discussions');
+    if (error || !post) return show(h('div', {}, back, h('div', { class: 'msg err', style: 'margin-top:16px' }, 'This discussion is not available.')));
+
+    const wrap = h('div', {}, back);
+    const card = h('div', { class: 'card', style: 'margin-top:16px' },
+      h('div', { class: 'meta' },
+        h('span', { class: 'tag' }, CATEGORIES[post.category] || post.category),
+        post.status !== 'approved' ? h('span', { class: 'tag ' + post.status }, post.status === 'pending' ? 'Awaiting review' : 'Hidden') : null,
+        h('span', {}, nameOf(post)), h('span', {}, fmtDate(post.created_at))),
+      h('h3', { style: 'font-size:1.6rem' }, post.title),
+      h('p', { class: 'content' }, post.body),
+      reportBox('post', post.id, post.author_id));
+    (replies || []).forEach(r => card.append(h('div', { class: 'reply' },
+      h('div', { class: 'meta' }, h('strong', {}, nameOf(r)), h('span', {}, fmtDate(r.created_at)),
+        r.status !== 'approved' ? h('span', { class: 'tag ' + r.status }, r.status === 'pending' ? 'Awaiting review' : 'Hidden') : null),
+      h('p', { class: 'content' }, r.body),
+      reportBox('reply', r.id, r.author_id))));
+    wrap.append(card);
+
+    if (post.status === 'approved') {
+      const msg = h('div');
+      const ta = h('textarea', { id: 'reply', required: true, minlength: 2, maxlength: 3000, style: 'min-height:110px', placeholder: 'Share your experience or a helpful idea…' });
+      const btn = h('button', { type: 'submit' }, 'Post reply');
+      wrap.append(h('form', { class: 'card', onsubmit: async e => {
+        e.preventDefault(); btn.disabled = true;
+        const { data, error } = await sb.from('replies').insert({ post_id: id, author_id: session.user.id, body: ta.value.trim() }).select('status').single();
+        btn.disabled = false;
+        if (error) return say(msg, error.message, 'err');
+        ta.value = '';
+        say(msg, data.status === 'pending' ? 'Thank you. Your reply will appear once our coordinator has reviewed it.' : 'Reply posted.', 'ok');
+        if (data.status !== 'pending') postView(id, show);
+      } }, h('label', { for: 'reply' }, 'Add a reply'), ta, h('div', { style: 'margin-top:14px' }, btn), msg));
+    }
+    show(wrap);
+  }
+
+  function reportBox(kind, targetId, authorId) {
+    if (authorId === session.user.id) return h('span');
+    const msg = h('span', { class: 'meta' });
+    const reason = h('textarea', { maxlength: 500, style: 'min-height:70px', placeholder: 'What is wrong with this? (optional)' });
+    const btn = h('button', { class: 'danger small', type: 'button', onclick: async () => {
+      btn.disabled = true;
+      const row = { reporter_id: session.user.id, reason: reason.value.trim() || null };
+      row[kind === 'post' ? 'post_id' : 'reply_id'] = targetId;
+      const { error } = await sb.from('reports').insert(row);
+      if (error && error.code === '23505') say(msg, 'You have already reported this.', 'ok');
+      else if (error) { btn.disabled = false; say(msg, error.message, 'err'); }
+      else say(msg, 'Thank you. Our coordinator will take a look.', 'ok');
+    } }, 'Send report');
+    return h('details', { class: 'report' }, h('summary', {}, 'Report'), reason, h('div', { style: 'margin-top:8px' }, btn), msg);
+  }
+
+  function newPostView() {
+    const msg = h('div');
+    const cat = h('select', { id: 'cat' }, Object.entries(CATEGORIES).map(([k, v]) => h('option', { value: k }, v)));
+    const title = h('input', { type: 'text', id: 'title', required: true, minlength: 5, maxlength: 150, placeholder: 'A short summary of your question' });
+    const body = h('textarea', { id: 'body', required: true, minlength: 10, maxlength: 5000, placeholder: 'Tell us more. You can write in English or Malayalam.' });
+    const btn = h('button', { type: 'submit' }, 'Post question');
+    return h('form', { class: 'card', onsubmit: async e => {
+      e.preventDefault(); btn.disabled = true;
+      const { data, error } = await sb.from('posts').insert({
+        author_id: session.user.id, category: cat.value, title: title.value.trim(), body: body.value.trim()
+      }).select('id,status').single();
+      btn.disabled = false;
+      if (error) return say(msg, error.message, 'err');
+      if (data.status === 'pending') {
+        title.value = ''; body.value = '';
+        say(msg, 'Thank you. Your first post is reviewed by our coordinator before it appears. You will see it under Discussions marked “Awaiting review”.', 'ok');
+      } else { tab = 'list'; openPostId = data.id; render(); }
+    } },
+      h('h2', {}, 'Ask a question'),
+      h('p', { class: 'meta' }, 'Share your own experience. Please leave out names, photos, schools and addresses.'),
+      h('label', { for: 'cat' }, 'Topic'), cat,
+      h('label', { for: 'title' }, 'Title'), title,
+      h('label', { for: 'body' }, 'Your question'), body,
+      h('div', { style: 'margin-top:18px' }, btn), msg);
+  }
+
+  // ── Moderation (coordinator) ─────────────────────────────────────────
+  async function modView(show) {
+    const [posts, replies, reports] = await Promise.all([
+      sb.from('posts').select('id,title,body,category,created_at,profiles(display_name)').eq('status', 'pending').order('created_at'),
+      sb.from('replies').select('id,post_id,body,created_at,profiles(display_name)').eq('status', 'pending').order('created_at'),
+      sb.from('reports').select('id,reason,created_at,post_id,reply_id,posts(id,title,body,status),replies(id,body,status)').order('created_at')
+    ]);
+    const wrap = h('div');
+    const setStatus = (table, id, status) => async () => {
+      const { error } = await sb.from(table).update({ status }).eq('id', id);
+      if (error) wrap.prepend(h('div', { class: 'msg err' }, error.message)); else render();
+    };
+    const dismiss = r => async () => {
+      const col = r.post_id ? 'post_id' : 'reply_id', tid = r.post_id || r.reply_id;
+      await sb.from('reports').delete().eq(col, tid);
+      await sb.from(r.post_id ? 'posts' : 'replies').update({ status: 'approved' }).eq('id', tid);
+      render();
+    };
+
+    wrap.append(h('h2', {}, 'Waiting for review'));
+    const items = [
+      ...(posts.data || []).map(p => ({ t: 'posts', id: p.id, who: nameOf(p), title: p.title, body: p.body, when: p.created_at })),
+      ...(replies.data || []).map(r => ({ t: 'replies', id: r.id, who: nameOf(r), title: 'Reply', body: r.body, when: r.created_at }))
+    ];
+    if (!items.length) wrap.append(h('div', { class: 'empty' }, 'Nothing is waiting. 🎉'));
+    items.forEach(i => wrap.append(h('div', { class: 'card' },
+      h('div', { class: 'meta' }, h('span', { class: 'tag pending' }, i.t === 'posts' ? 'Post' : 'Reply'), h('span', {}, i.who), h('span', {}, fmtDate(i.when))),
+      h('h3', {}, i.title), h('p', { class: 'content' }, i.body),
+      h('div', { class: 'row', style: 'margin-top:14px' },
+        h('button', { class: 'small', onclick: setStatus(i.t, i.id, 'approved') }, 'Approve'),
+        h('button', { class: 'danger small', onclick: setStatus(i.t, i.id, 'hidden') }, 'Hide')))));
+
+    wrap.append(h('h2', { style: 'margin-top:34px' }, 'Reported by members'));
+    const reps = reports.data || [];
+    if (!reps.length) wrap.append(h('div', { class: 'empty' }, 'No reports.'));
+    reps.forEach(r => {
+      const target = r.posts || r.replies;
+      if (!target) return;
+      wrap.append(h('div', { class: 'card' },
+        h('div', { class: 'meta' }, h('span', { class: 'tag hidden' }, r.post_id ? 'Post' : 'Reply'),
+          h('span', { class: 'tag ' + target.status }, target.status), h('span', {}, fmtDate(r.created_at))),
+        r.posts ? h('h3', {}, r.posts.title) : null,
+        h('p', { class: 'content' }, target.body),
+        r.reason ? h('p', { class: 'meta', style: 'margin-top:8px' }, 'Reason given: ' + r.reason) : null,
+        h('div', { class: 'row', style: 'margin-top:14px' },
+          h('button', { class: 'danger small', onclick: setStatus(r.post_id ? 'posts' : 'replies', r.post_id || r.reply_id, 'hidden') }, 'Hide'),
+          h('button', { class: 'ghost small', onclick: dismiss(r) }, 'Dismiss reports and keep'))));
+    });
+    show(wrap);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
